@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: deployment
+metadata:
+  name: frontend
+  labels:
+    role: frontend
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+   

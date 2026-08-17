@@ -1,0 +1,16 @@
+resources:
+  - backend-deploy.yaml
+  - backend-service.yaml
+  - db-deploy.yaml
+  - db-service.yaml
+  - frontend-deploy.yaml
+  - frontend-service.yaml
+
+ConfigMapGenerator:
+  - name : microservice-config
+    files:
+      - index.html  
+
+
+
+

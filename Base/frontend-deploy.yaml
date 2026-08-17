@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: deployment
+metadata:
+  name: frontend
+  labels:
+    role: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 600mi
+          requests:
+            cpu: 200m
+            memory: 128mi

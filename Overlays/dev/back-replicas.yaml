@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: deployment
+metadata:
+  name: backend
+  labels:
+    role: backend
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend

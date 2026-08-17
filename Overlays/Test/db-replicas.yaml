@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: deployment
+metadata:
+  name: mysql
+  labels:
+    role: mysql
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      labels:
+        app: mysql

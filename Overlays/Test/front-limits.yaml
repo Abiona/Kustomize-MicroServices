@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: deployment
+metadata:
+  name: frontend
+  labels:
+    role: frontend
+spec:
+   template:
+    
+    spec:
+      containers:
+      - name: nginx
+        
+        resources:
+          limits:
+            cpu: 500m
+            memory: 600mi
+          requests:
+            cpu: 400m
+            memory: 384mi

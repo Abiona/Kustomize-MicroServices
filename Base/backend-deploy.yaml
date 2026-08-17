@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: deployment
+metadata:
+  name: backend
+  labels:
+    role: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 600mi
+          requests:
+            cpu: 200m
+            memory: 128mi
